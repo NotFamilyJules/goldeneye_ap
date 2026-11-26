@@ -193,6 +193,10 @@ def patch_text_replacements(rom, original_text, replacement_text):
     bank_size = next_file_start - file_start
 
     if len(compressed_bank) > bank_size:
+        import zopfli.zlib
+        compressed_bank = b"\x11\x72" + zopfli.zlib.compress(bytes(text_bank), numiterations=15)[2:-4]
+
+    if len(compressed_bank) > bank_size:
         raise ValueError(
             f"{file_name}: compressed text needs {len(compressed_bank)} bytes, "
             f"but only {bank_size} are available."

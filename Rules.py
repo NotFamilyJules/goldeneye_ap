@@ -4456,10 +4456,7 @@ def set_rules(world: "GoldeneyeWorld") -> None:
                  ))
     if "Surface 1 - Power Down Communications Dish" in world.location_name_to_id and is_valid_location(world, "Surface 1 - Power Down Communications Dish"):
         add_rule(world.multiworld.get_location("Surface 1 - Power Down Communications Dish", player),
-                 lambda state: (
-                     state.has('Surface 1', player) and
-                     state.has('Hut Door Key (Surface 1)', player)
-                 ))
+                 lambda state: state.has('Surface 1', player))
     if "Surface 1 - Power Down Communications Dish (Agent)" in world.location_name_to_id and is_valid_location(world, "Surface 1 - Power Down Communications Dish (Agent)"):
         add_rule(world.multiworld.get_location("Surface 1 - Power Down Communications Dish (Agent)", player),
                  lambda state: state.has('Surface 1', player))

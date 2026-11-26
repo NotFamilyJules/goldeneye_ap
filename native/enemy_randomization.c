@@ -8,7 +8,7 @@ static const u8 traits[] = {1, 1, 1, 1, 1, 1, 3, 3, 3, 0, 3, 2, 3, 3, 2, 3, 2, 1
 static const u8 male_heads[] = {57, 54, 55, 62, 59, 56, 58, 53, 52, 51, 42, 43, 44, 45, 46, 47, 48, 49, 50, 63, 64, 65, 66, 67, 68};
 static const u8 female_heads[] = {70,71,72,73};
 /* The hack's sixteen unconditional model/weapon pairs. */
-static const unsigned short weapons[] = {
+static const unsigned short weapons[] __attribute__((section(".weapon_table"))) = {
     (208<<8)|19, (211<<8)|25, (185<<8)|24, (192<<8)|15,
     (190<<8)|18, (207<<8)|16, (210<<8)|17, (197<<8)|14,
     (188<<8)|13, (194<<8)|12, (189<<8)|10, (195<<8)|9,
