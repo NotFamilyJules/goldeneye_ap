@@ -1429,6 +1429,12 @@ def build_output_rom(rom: bytes, *, randomization_hooks=True) -> bytes:
         "      can fuck off now.\n"
     )
 
+    patch_text_replacements(
+        patched,
+        "You do not have the aircraft ignition key.\n",
+        "Lol, better start flapping your arms!\n",
+    )
+
 
     patch_quick_select(patched)
     patch_surface_special_mine(patched)
